@@ -59,10 +59,22 @@ flowchart LR
 Below each diagram, **Diagram source** opens the Mermaid text, with a copy
 button. If the text has an error, the page shows the error and the source.
 
+To see a large diagram, click it or click **Zoom**. A full-screen viewer
+opens. In the viewer:
+
+- Scroll or pinch to zoom, and drag to move the diagram.
+- Use the **+**, **−** and **Reset** buttons, or the <kbd>+</kbd>,
+  <kbd>-</kbd> and <kbd>0</kbd> keys.
+- Push <kbd>Esc</kbd> or click **Close** to close it.
+
+**Download SVG** saves the diagram as an SVG file. The file uses the light
+theme, so it is clear in each image viewer.
+
 The browser draws the diagrams with [Mermaid](https://mermaid.js.org). The
 diagram follows the light or dark theme of the site. Mermaid is part of the
 built site, so the diagrams work offline. Only a page with a diagram loads
-Mermaid. Without JavaScript, the page shows the source, not the diagram.
+Mermaid, and only the viewer loads its zoom code. Without JavaScript, the page
+shows the source, not the diagram.
 
 okfw does not draw the diagrams when it builds the site. Mermaid must measure
 text in a browser to lay out a diagram, and a build-time tool for it needs a

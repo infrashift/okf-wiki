@@ -469,7 +469,9 @@ and confuse; `x-okfw-` is the spec's own form), or okfw-owned keys inside
   Mermaid fences are drawn **in the browser**: a remark plugin
   (`template/src/plugins/remark-mermaid.mjs`) wraps each one, keeping the fence
   in a `<details>` as the viewable source, and `src/scripts/mermaid.ts`
-  imports `mermaid` only on a page that holds a diagram. Do not move it to
+  imports `mermaid` only on a page that holds a diagram; its full-screen zoom
+  viewer imports `@panzoom/panzoom` only when it opens, and never zooms in the
+  page itself, where wheel and pinch must scroll. Do not move it to
   build time: Mermaid lays out text by measuring it in a browser, so every
   build-time renderer drives headless Chromium, a second runtime beside bun.
   The Go generator stays out of it; it changes only link destinations.

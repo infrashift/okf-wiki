@@ -26,11 +26,13 @@ The official `mermaid` package draws a diagram only in a browser, because it mea
 - The `details` element starts open. Without JavaScript, the page shows the source as before. The script closes it after it draws the diagram.
 - `src/scripts/mermaid.ts` imports `mermaid` only on a page with a diagram. It uses `securityLevel: 'strict'`, because agents and other producers write concept bodies. It follows the light or dark theme of the site, and draws again when the theme changes.
 - A diagram that does not parse shows the error from Mermaid and keeps its source open.
+- Each drawn diagram has a **Zoom** button and a **Download SVG** button. Zoom opens a full-screen viewer that zooms (wheel, pinch, buttons, keys) and pans (drag) with `@panzoom/panzoom`, which loads only when the viewer opens. The page itself does not zoom, because there a wheel or a pinch must scroll the page.
+- Download SVG saves the diagram in the light theme of Mermaid, because dark text on a transparent background is clear in each image viewer. The script serializes it with `XMLSerializer`, so the file is well-formed XML.
 - The Go generator does not change. It changes only link destinations in a body.
 
 ## Consequences
 - A diagram in a concept or in an `index.md` listing shows as a diagram.
-- The Mermaid chunks add about 5 MB to `_astro/` in the built site. A page without a diagram loads only a loader of less than 2 KB.
+- The Mermaid chunks add about 5 MB to `_astro/` in the built site. A page without a diagram loads only a loader of about 4 KB.
 - The first build after this change downloads `mermaid` and its dependencies.
 - `TestBuildWithRealBun` checks the wrapper in the built HTML. No test runs the browser part.
 - A graph view ([ISSUE-004](/issues/issue-004-okfw-site-has-no-graph-view--01a208a24184.md)) can use the same script.
