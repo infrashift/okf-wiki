@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## Unreleased
+
+### Added
+- **`okfw site` diagrams zoom, and download as SVG.** Under each drawn Mermaid diagram, **Zoom** (or a click on the diagram) opens a full-screen viewer: scroll or pinch to zoom, drag to pan, with **+**, **−** and **Reset** buttons and the `+`, `-` and `0` keys; `Esc` closes it. The diagram is vector, so it stays sharp at every zoom. **Download SVG** saves a standalone, well-formed `.svg` in Mermaid's light theme, which reads in any image viewer. Zoom stays out of the page itself, where a wheel or a pinch must scroll the page. The viewer uses `@panzoom/panzoom` (4.6.2, pinned in the template's `bun.lock`), which loads only when a viewer opens; the script every diagram page loads grows from about 2 KB to about 4 KB.
+
 ## v2026.12.0 — 2026-12-08
 
 ### Added

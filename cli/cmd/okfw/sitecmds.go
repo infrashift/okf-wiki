@@ -33,7 +33,8 @@ Every concept becomes a page with its type, tags, lifecycle, trust tier and
 staleness, a banner on a deprecated one naming its replacement, its
 provenance, and the concepts that link to it. Each directory gets a page
 from its index.md listing. A mermaid code block is drawn as a diagram in the
-browser, with its source one click away.
+browser, with its source one click away; Zoom opens it full screen to zoom
+and pan, and Download SVG saves it as an image.
 
 The site is built with bun (1.2 or later), which okfw itself does not need:
 every site command checks for it first, before writing anything, and says
