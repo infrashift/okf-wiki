@@ -31,7 +31,8 @@ wiki-down:
 
 - **The concept's body**. A link to a concept goes to the page of that concept.
   Links to directories, `index.md` listings and bundle files (OKF assets) also
-  work.
+  work. A `mermaid` code block shows as a diagram (see
+  [Diagrams](#diagrams)).
 - **Its type and tags.** Both are also search filters.
 - **Its trust tier** (`human-reviewed`, `machine-confirmed`, `unverified`).
   The tier counts only the reviews made since the last content change.
@@ -43,6 +44,29 @@ wiki-down:
 
 A directory page shows that directory's `index.md` listing. The home page is
 the root listing, under the bundle's `title` and `description`.
+
+## Diagrams
+
+A code block with the language `mermaid` shows as a diagram:
+
+````md
+```mermaid
+flowchart LR
+  Draft --> Stable --> Deprecated
+```
+````
+
+Below each diagram, **Diagram source** opens the Mermaid text, with a copy
+button. If the text has an error, the page shows the error and the source.
+
+The browser draws the diagrams with [Mermaid](https://mermaid.js.org). The
+diagram follows the light or dark theme of the site. Mermaid is part of the
+built site, so the diagrams work offline. Only a page with a diagram loads
+Mermaid. Without JavaScript, the page shows the source, not the diagram.
+
+okfw does not draw the diagrams when it builds the site. Mermaid must measure
+text in a browser to lay out a diagram, and a build-time tool for it needs a
+headless browser. okfw site needs only bun.
 
 ## Search
 

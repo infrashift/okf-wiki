@@ -29,3 +29,13 @@
 .okf-details dt { font-weight: 600; margin-top: 0.4rem; }
 .okf-details dd { margin-inline-start: 0; }
 .okf-details ul { margin: 0; padding-inline-start: 1.2rem; }
+
+/* Mermaid diagrams (src/plugins/remark-mermaid.mjs, src/scripts/mermaid.ts):
+   the drawing, then its source behind a summary styled like the provenance one. */
+.okfw-mermaid { margin-inline: 0; }
+.okfw-mermaid-diagram { overflow-x: auto; text-align: center; }
+.okfw-mermaid-diagram svg { max-width: 100%; height: auto; }
+.okfw-mermaid-diagram:empty { display: none; }
+.okfw-mermaid-error { text-align: start; white-space: pre-wrap; font-family: var(--__sl-font-mono, monospace); font-size: var(--sl-text-xs); color: var(--sl-color-red-high, var(--sl-color-text)); }
+.okfw-mermaid-source { margin-top: 0.5rem; font-size: var(--sl-text-sm); }
+.okfw-mermaid-source summary { cursor: pointer; color: var(--sl-color-gray-3); }
