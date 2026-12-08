@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here.
 
-## Unreleased
+## v2026.12.0 — 2026-12-08
 
 ### Added
 - **`okfw site` draws Mermaid diagrams.** A `mermaid` code block in a concept or an `index.md` listing now shows as a diagram, and **Diagram source** below it opens the definition, with Expressive Code's highlighting and copy button. The browser draws the diagram with the `mermaid` package (12.4.1), which the site bundles, so it works offline. Only a page with a diagram loads it; the loader on every other page is under 2 KB. The diagram follows the site's light or dark theme and is drawn again when the theme changes. A diagram with an error shows Mermaid's message and its source. Mermaid runs with `securityLevel: 'strict'`, because concept bodies can come from agents. Without JavaScript, the page shows the source as before. okfw does not render diagrams at build time: every such tool drives a headless Chromium, and `okfw site` needs only bun (ADR-0027).
