@@ -466,6 +466,13 @@ and confuse; `x-okfw-` is the spec's own form), or okfw-owned keys inside
   since Starlight renders the sidebar into every page (N concepts × N pages).
   CI installs bun and sets `OKFW_REQUIRE_BUN`, so the real-build test cannot
   skip silently there.
+  Mermaid fences are drawn **in the browser**: a remark plugin
+  (`template/src/plugins/remark-mermaid.mjs`) wraps each one, keeping the fence
+  in a `<details>` as the viewable source, and `src/scripts/mermaid.ts`
+  imports `mermaid` only on a page that holds a diagram. Do not move it to
+  build time: Mermaid lays out text by measuring it in a browser, so every
+  build-time renderer drives headless Chromium, a second runtime beside bun.
+  The Go generator stays out of it; it changes only link destinations.
 - `okfw install` writes the agent skill through `cli/internal/agentskill`, which
   owns the platform mechanics (SKILL.md placement, the managed
   CLAUDE.md/GEMINI.md/AGENTS.md block, namespaced by tool so it coexists with

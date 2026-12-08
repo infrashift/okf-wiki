@@ -29,4 +29,5 @@
 * [ADR-0023: project is deprecated in favor of directories](adr-0023-project-is-deprecated-in-favor-of-directories--01a208a24156.md) - create and search --project and set-project still work but warn, MCP no longer advertises project, and a directory (--path) does the job.
 * [ADR-0024: The Neovim plugin uses snacks.nvim and plenary.job, and a contract test checks its API](adr-0024-the-neovim-plugin-uses-snacks-nvim-and-plenary-job-and-a-contract-test-checks-its-api--01a208a2415d.md) - The plugin's pickers use snacks.nvim, it runs okfw through plenary.job, and Test 6 requires each documented function to exist.
 * [ADR-0025: okfw search --json prints the compact MCP hit](adr-0025-okfw-search-json-prints-the-compact-mcp-hit--01a208a24163.md) - okfw search --json prints the same compact hit as the MCP search tool, with a bundle-relative path, at about half the size.
+* [ADR-0027: The okfw site draws Mermaid diagrams in the browser](adr-0027-the-okfw-site-draws-mermaid-diagrams-in-the-browser--01a256b72979.md) - okfw site draws Mermaid code blocks as diagrams in the browser, with the source one click away, because each build-time renderer needs a headless browser.
 

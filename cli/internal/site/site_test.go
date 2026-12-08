@@ -78,7 +78,8 @@ func TestPreflight(t *testing.T) {
 }
 
 // writeBundle lays out a small bundle: links of every kind, a deprecated
-// concept with superseded_by, an asset, a README that is no concept.
+// concept with superseded_by, an asset, a README that is no concept, and a
+// Mermaid diagram.
 func writeBundle(t *testing.T) string {
 	t.Helper()
 	root := filepath.Join(t.TempDir(), "proj", ".okfw")
@@ -88,6 +89,7 @@ func writeBundle(t *testing.T) string {
 			"verified: { by: \"human:ann\", at: \"2026-07-02T00:00:00Z\" }\n" +
 			"executor:\n  resource: /skills/run.py\n---\n\nSee [old](old.md), [dir](../metrics/), [chart](/img/c.png) and [gone](nope.md).\n\n```\n[not a link](old.md)\n```\n",
 		"metrics/old.md":   "---\ntype: Metric\ntitle: Old\nstatus: deprecated\nsuperseded_by: /metrics/margin.md\n---\n\n# old\n\nOld.\n",
+		"metrics/flow.md":  "---\ntype: Note\ntitle: Flow\n---\n\n```mermaid\nflowchart LR\n  A[\"gross & net\"] --> B\n```\n",
 		"README.md":        "# Not a concept\n",
 		"skills/run.py":    "print('x')\n",
 		"img/c.png":        "png",
@@ -115,8 +117,8 @@ func TestGenerate(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if stats.Concepts != 3 || stats.Dangling != 1 || stats.Assets != 2 {
-		t.Errorf("stats = %+v, want 3 concepts (README is none), 1 dangling link, 2 assets", stats)
+	if stats.Concepts != 4 || stats.Dangling != 1 || stats.Assets != 2 {
+		t.Errorf("stats = %+v, want 4 concepts (README is none), 1 dangling link, 2 assets", stats)
 	}
 	read := func(rel string) string {
 		data, err := os.ReadFile(filepath.Join(w.Dir, "src", "content", "docs", filepath.FromSlash(rel)))
@@ -261,5 +263,22 @@ func TestBuildWithRealBun(t *testing.T) {
 	page, _ := os.ReadFile(filepath.Join(w.DistDir(), "metrics", "old", "index.html"))
 	if !strings.Contains(string(page), `Superseded by <a href="/metrics/margin/">`) {
 		t.Error("the deprecated page has no superseded-by banner")
+	}
+	if strings.Contains(string(page), "okfw-mermaid") {
+		t.Error("a page with no diagram carries the Mermaid wrapper")
+	}
+	// The Mermaid fence is wrapped for the browser to draw (remark-mermaid.mjs):
+	// the source in data-source, and the fence itself, still rendered by
+	// Expressive Code, in a <details> that is open until the script draws it.
+	flow, _ := os.ReadFile(filepath.Join(w.DistDir(), "metrics", "flow", "index.html"))
+	for _, want := range []string{
+		`<figure class="okfw-mermaid" data-source="flowchart LR`,
+		`<div class="okfw-mermaid-diagram"></div>`,
+		`<details class="okfw-mermaid-source" open><summary>Diagram source</summary>`,
+		`data-language="mermaid"`,
+	} {
+		if !strings.Contains(string(flow), want) {
+			t.Errorf("the diagram page lacks %s", want)
+		}
 	}
 }

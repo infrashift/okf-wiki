@@ -4,8 +4,12 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import site from './okfw-site.json' with { type: 'json' };
+import remarkMermaid from './src/plugins/remark-mermaid.mjs';
 
 export default defineConfig({
+  markdown: {
+    remarkPlugins: [remarkMermaid],
+  },
   integrations: [
     starlight({
       title: site.title,
@@ -13,6 +17,7 @@ export default defineConfig({
       customCss: ['./src/styles/okfw.css'],
       components: {
         PageTitle: './src/components/PageTitle.astro',
+        MarkdownContent: './src/components/MarkdownContent.astro',
       },
       sidebar: site.sidebar,
       pagination: false,
